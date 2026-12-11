@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "@absolutejs/onchain": "^0.0.2",
-    "@absolutejs/manifest": "^0.1.0",
+    "@absolutejs/manifest": "^0.9.0",
     "@sinclair/typebox": "^0.34.0"
   },
   "keywords": [
