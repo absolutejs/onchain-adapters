@@ -5,6 +5,33 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "BaseConfig.fetch supplies the fetch used for the GitHub fact check",
+					"symbols": [
+						"BaseConfig"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Depends on @absolutejs/onchain ^0.2.0, whose createOnchain records this adapter for the onchain_adapters health check",
+					"symbols": [
+						"baseAdapter"
+					]
+				},
+				{
+					"kind": "fixed",
+					"summary": "The GitHub fact check no longer reports a GitHub outage, timeout, rate limit or refused token as a missing commit: those throw saying the fact can't be checked, with an onchainFailure kind for @absolutejs/onchain/health. Unconfigured steps say configuration; an unverifiable fact says refused",
+					"symbols": [
+						"baseAdapter"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.0.5"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Builds its manifest with typebox 1.x, which @absolutejs/manifest 0.10 requires; with @sinclair/typebox, the manifest bridge did not recognise its settings schemas and skipped their defaults",
 					"symbols": [
