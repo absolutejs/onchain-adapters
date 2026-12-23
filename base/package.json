@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/onchain-base",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "homepage": "https://github.com/absolutejs/onchain-adapters/tree/main/base",
   "bugs": {
     "url": "https://github.com/absolutejs/onchain-adapters/issues"
@@ -41,7 +41,7 @@
     "prepublishOnly": "bunx absolute-changelog check"
   },
   "dependencies": {
-    "@absolutejs/onchain": "^0.1.4",
+    "@absolutejs/onchain": "^0.2.0",
     "@absolutejs/manifest": "^0.10.0",
     "typebox": "^1.4.8"
   },
