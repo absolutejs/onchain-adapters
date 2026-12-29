@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Check Base scaffold limitations, endpoint and contract shape, credential handling and fetch wiring in Doctor.",
+					"symbols": [
+						"baseAdapter"
+					]
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.0.8"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Reject malformed repository coordinates before lookup, classify unexpected success statuses as protocol errors and clarify unavailable operations.",
 					"symbols": [
