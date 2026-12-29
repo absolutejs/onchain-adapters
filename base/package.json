@@ -1,11 +1,11 @@
 {
   "name": "@absolutejs/onchain-base",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "homepage": "https://github.com/absolutejs/onchain-adapters/tree/main/base",
   "bugs": {
     "url": "https://github.com/absolutejs/onchain-adapters/issues"
   },
-  "description": "Base (L2) adapter for @absolutejs/onchain: gasless soulbound seed-is-asset minting, with un-forgeable, GitHub-verified attestations.",
+  "description": "Base adapter scaffold for @absolutejs/onchain with GitHub commit lookup and health reporting.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/absolutejs/onchain-adapters.git",

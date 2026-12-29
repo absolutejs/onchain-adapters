@@ -1,8 +1,9 @@
 # @absolutejs/onchain-base
 
-Base (L2) adapter for [`@absolutejs/onchain`](https://github.com/absolutejs/onchain):
-gasless, soulbound, seed-is-asset minting with un-forgeable, GitHub-verified
-attestations.
+This Base adapter is a scaffold for [Onchain](https://github.com/absolutejs/onchain).
+It checks a GitHub commit lookup's HTTP status. This does not prove authorship.
+Wallet creation, signing, chain reads, minting and randomness remain unavailable
+even with configuration. Use the local adapter for development.
 
 ```bash
 bun add @absolutejs/onchain-base @absolutejs/onchain
@@ -12,7 +13,7 @@ bun add @absolutejs/onchain-base @absolutejs/onchain
 import { createOnchain } from '@absolutejs/onchain';
 import { baseAdapter } from '@absolutejs/onchain-base';
 
-const onchain = createOnchain({ adapter: baseAdapter({ /* … */ }) });
+const onchain = createOnchain(baseAdapter());
 ```
 
 See the [`@absolutejs/onchain` docs](https://github.com/absolutejs/onchain) for
