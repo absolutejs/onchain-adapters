@@ -1,14 +1,5 @@
-// @absolutejs/onchain-base — the real-chain adapter (Base L2). Scaffold: the un-forgeable
-// integrity gate (verify `fact` against GitHub before signing) is implemented for real;
-// the on-chain pieces (embedded wallet, gasless soulbound mint, VRF) are wired to config
-// and throw a clear "configure …" until you supply RPC/keys/contract. Filling those in is
-// the production step — the contract is intentionally NOT deployed here (real keys/funds).
-//
-// Recommended production wiring (from research):
-//  - wallet:   Coinbase Smart Wallet / Privy embedded wallet (no seed phrase)
-//  - mint:     ERC-721 soulbound (ERC-5484) on Base, gasless via ERC-4337 + paymaster,
-//              tokenURI re-derives art from the on-chain `seed` ("the seed is the asset")
-//  - random:   Chainlink VRF for the genuine 1-of-1 rolls
+// Base adapter scaffold. Only GitHub lookup is implemented. Supplying
+// configuration alone cannot enable the missing wallet or chain operations.
 import type { Attestation, Attester, MintProvider, OnchainAdapters, RandomnessProvider, WalletProvider } from "@absolutejs/onchain/adapter-kit";
 
 export type BaseConfig = {
@@ -26,17 +17,15 @@ type FailureKind = "busy" | "configuration" | "credentials" | "down" | "permissi
 const failure = (kind: FailureKind, message: string, options?: ErrorOptions) =>
   Object.assign(new Error(message, options), { onchainFailure: kind });
 
-const need = (what: string): never => { throw failure("configuration", `onchain-base: ${what} not configured — supply BaseConfig to enable on-chain minting (or use the local adapter for dev).`); };
+const need = (what: string): never => { throw failure("configuration", `onchain-base: ${what} not configured — this adapter is a scaffold. Use the local adapter for development.`); };
 
-// THE anti-fake gate: a fact "github:commit:<owner>/<repo>@<sha>" is only attestable if
-// that commit actually exists on GitHub. No real commit ⇒ no attestation ⇒ no token —
-// which the app operator cannot bypass without the commit genuinely existing.
+// A successful commit lookup alone does not establish authorship.
 // false only when GitHub says the commit isn't there (404, 422). When GitHub can't be
 // asked (outage, timeout, rate limit, refused token) this throws: still no attestation,
 // but the error says GitHub failed instead of that the commit doesn't exist.
 const verifyGithubFact = async (fact: string, cfg: BaseConfig): Promise<boolean> => {
-  const m = fact.match(/^github:commit:([^/]+)\/([^@]+)@([0-9a-f]{7,40})$/i);
-  if (!m) return false;
+  const m = fact.match(/^github:commit:([a-z0-9-]+)\/([a-z0-9_.-]+)@([0-9a-f]{7,40})$/i);
+  if (!m || m[2] === "." || m[2] === "..") return false;
   const [, owner, repo, sha] = m;
   const headers: Record<string, string> = { accept: "application/vnd.github+json" };
   if (cfg.githubToken) headers.authorization = `Bearer ${cfg.githubToken}`;
@@ -48,7 +37,7 @@ const verifyGithubFact = async (fact: string, cfg: BaseConfig): Promise<boolean>
     throw failure(timedOut ? "timeout" : "down", `onchain-base: GitHub ${timedOut ? "didn't answer in time" : "can't be reached"}, so the fact can't be checked — refusing to attest`, { cause: error });
   }
   void res.body?.cancel().catch(() => {});
-  if (res.ok) return true;   // (production: also assert the commit author == the claiming identity)
+  if (res.status === 200) return true;   // (production: also assert the commit author == the claiming identity)
   if (res.status === 404 || res.status === 422) return false;
   const kind: FailureKind =
     res.status === 401 ? "credentials"

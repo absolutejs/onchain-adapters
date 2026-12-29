@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Reject malformed repository coordinates before lookup, classify unexpected success statuses as protocol errors and clarify unavailable operations.",
+					"symbols": [
+						"baseAdapter"
+					]
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.0.7"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Ship offline onchain-base diagnostics through the ./diagnostics export for Doctor 0.147.0 and later."
 				}

@@ -39,3 +39,19 @@ test("GitHub failing is said as such, never as a missing commit", async () => {
 test("a verified commit goes on to signing, which isn't configured", async () => {
   await expect(attest(answering(200))).rejects.toMatchObject({ onchainFailure: "configuration" });
 });
+
+test("unsupported success statuses do not establish a commit lookup", async () => {
+  for (const status of [202, 204, 206]) {
+    const fetcher = (async () => new Response(null, { status })) as unknown as typeof fetch;
+    await expect(attest(fetcher)).rejects.toMatchObject({ onchainFailure: "protocol" });
+  }
+});
+
+test("malformed repository coordinates are refused before lookup", async () => {
+  let calls = 0;
+  const fetcher = (async () => { calls++; return new Response(null, { status: 404 }); }) as unknown as typeof fetch;
+  for (const path of ["acme/extra/app", "acme/app name", "acme/.", "acme/..", "bad owner/app"])
+    await expect(baseAdapter({ fetch: fetcher }).attester.attest({ ...input, fact: "github:commit:" + path + "@abc1234" }))
+      .rejects.toMatchObject({ onchainFailure: "refused" });
+  expect(calls).toBe(0);
+});
