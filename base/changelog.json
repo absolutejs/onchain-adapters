@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Ship offline onchain-base diagnostics through the ./diagnostics export for Doctor 0.147.0 and later."
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.0.6"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "BaseConfig.fetch supplies the fetch used for the GitHub fact check",
 					"symbols": [
 						"BaseConfig"
